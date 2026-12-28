@@ -2,7 +2,7 @@
 
 How well can a learned world model adapt to changing obstacles while retaining earlier predictions? This repository studies that question in a deterministic GridWorld, where the simulator makes it possible to check predictions separately from navigation success.
 
-[Interactive replay](demo.html) · [Experimental record](EXPERIMENTS.md) · [Data and reproduction guide](artifacts/README.md)
+[Hosted replay](https://deepjyoti98.github.io/adaptive-intelligence-lab/) · [Offline replay](demo.html) · [Experimental record](EXPERIMENTS.md) · [Data and reproduction guide](artifacts/README.md)
 
 ![Recorded GridWorld actions 98 through 105. Frozen repeatedly tries a blocked move while context memory reaches the goal.](figures/execution.gif)
 
@@ -10,7 +10,7 @@ How well can a learned world model adapt to changing obstacles while retaining e
 
 **Legend.** The red triangle marks the observed position after each action and points in the selected direction. An orange cross indicates a blocked attempt. Grey cells are obstacles. The green cell with a white G is the goal.
 
-Download [demo.html](demo.html) and open it in a browser. It works offline on desktop and mobile. Select an agent, step through an episode or jump to a switch. Each first-step prediction and outcome is recorded. Longer imagined paths are reconstructed with the planner, using the latest available checkpoint for neural agents. Those continuations may differ from the original plan.
+Open the [hosted replay](https://deepjyoti98.github.io/adaptive-intelligence-lab/) in your browser or download [demo.html](demo.html) for offline use on desktop or mobile. Both versions show recorded interactions. Select an agent, step through an episode or jump to a switch. Each first-step prediction and outcome is recorded. Longer imagined paths are reconstructed with the planner, using the latest available checkpoint for neural agents. Those continuations may differ from the original plan. To run a new experiment, follow the [local instructions](#run-locally).
 
 ## Research questions
 

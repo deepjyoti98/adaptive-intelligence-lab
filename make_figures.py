@@ -83,20 +83,25 @@ def retention():
     svg("retention", "Retention of pretrained dynamics", items)
 
 
-# Small raster glyphs for portable GIF labels. Each integer is one five-bit row.
-FONT = {
-    "A":[14,17,17,31,17,17,17], "B":[30,17,17,30,17,17,30], "C":[15,16,16,16,16,16,15],
-    "D":[30,17,17,17,17,17,30], "E":[31,16,16,30,16,16,31], "F":[31,16,16,30,16,16,16],
-    "G":[15,16,16,23,17,17,15], "H":[17,17,17,31,17,17,17], "I":[31,4,4,4,4,4,31],
-    "K":[17,18,20,24,20,18,17], "L":[16,16,16,16,16,16,31], "M":[17,27,21,21,17,17,17],
-    "N":[17,25,25,21,19,19,17], "O":[14,17,17,17,17,17,14], "P":[30,17,17,30,16,16,16],
-    "R":[30,17,17,30,20,18,17], "S":[15,16,16,14,1,1,30], "T":[31,4,4,4,4,4,4],
-    "U":[17,17,17,17,17,17,14], "W":[17,17,17,21,21,21,10], "Y":[17,17,10,4,4,4,4],
-    "Z":[31,1,2,4,8,16,31], " ":[0]*7, "0":[14,17,19,21,25,17,14],
-    "1":[4,12,4,4,4,4,14], "2":[14,17,1,2,4,8,31], "3":[30,1,1,14,1,1,30],
-    "4":[2,6,10,18,31,2,2], "5":[31,16,16,30,1,1,30], "8":[14,17,17,14,17,17,14],
-    "9":[14,17,17,15,1,1,14],
+# Original single-stroke lettering. Each pair is an x,y point in a 6 by 9
+# design grid. Slashes lift the pen. Coverage is computed at output resolution.
+STROKES = {
+    "A":"09 30 69/16 56", "B":"09 00 40 51 62 53 44 04/44 55 66 67 58 49 09",
+    "C":"61 40 20 11 02 07 18 29 49 68", "D":"09 00 30 51 62 67 58 39 09",
+    "E":"60 00 09 69/04 54", "F":"60 00 09/04 54",
+    "G":"61 40 20 11 02 07 18 29 49 68 65 35", "H":"00 09/60 69/04 64",
+    "I":"10 50/30 39/19 59", "K":"00 09/60 05/24 69",
+    "L":"00 09 69", "M":"09 00 35 60 69", "N":"09 00 69 60",
+    "O":"20 40 51 62 67 58 49 29 18 07 02 11 20",
+    "P":"09 00 40 51 62 63 54 45 05", "R":"09 00 40 51 62 63 54 45 05/35 69",
+    "T":"00 60/30 39", "W":"00 19 34 59 60", "X":"00 69/60 09", "Y":"00 35 60/35 39",
+    "Z":"00 60 09 69", " ":"", "1":"12 30 39/19 59",
+    "2":"01 20 40 51 62 63 54 09 69", "3":"00 60 34 54 65 67 58 49 29 08",
+    "4":"49 40 06 66", "5":"60 00 04 44 55 66 67 58 49 29 08",
+    "8":"24 13 02 11 20 40 51 62 53 44 24 15 06 07 18 29 49 58 67 66 55 44",
+    "9":"08 29 49 58 67 62 51 40 20 11 02 03 14 25 45 64",
 }
+STROKES["0"] = STROKES["O"]
 
 
 def gif_data(pixels):
@@ -132,9 +137,15 @@ def animation():
     from ast import literal_eval
     blocks = {r["map"]: literal_eval(r["blocks"]) for r in csv_rows("maps.csv")
               if r["pair"] == "1" and r["goal"] == "(4, 4)"}
-    width, height = 520, 314
+    width, height = 720, 438
     size = struct.pack("<HH", width, height)
-    palette = ["#ffffff", INK, "#e9eff3", BLUE, TEAL, OCHRE]
+    palette = ["#ffffff", "#fafafa", "#777777", "#555555", "#c42b2b", "#4baf53", "#b83b00"]
+    # Sixteen coverage levels per foreground/background combination.
+    for fg, bg in [("#202124", "#ffffff"), ("#ffffff", "#4baf53"),
+                   ("#b83b00", "#ffffff"), ("#b83b00", "#fafafa")]:
+        for n in range(1, 17):
+            rgb = zip(bytes.fromhex(fg[1:]), bytes.fromhex(bg[1:]))
+            palette.append("#" + bytes((a*n + b*(16-n) + 8)//16 for a, b in rgb).hex())
     colors = bytes.fromhex("".join(c[1:] for c in palette)).ljust(384, b"\0")
     gif = bytearray(b"GIF89a" + size + bytes([0xF6, 0, 0]) + colors)
     gif.extend(b"\x21\xff\x0bNETSCAPE2.0\x03\x01\x00\x00\x00")
@@ -144,34 +155,65 @@ def animation():
             start = j*width + x
             pixels[start:start+w] = bytes([color])*w
 
-    def caption(center, top, word, color=1):
+    def stroke(x, y, u, v, radius, base):
+        # Distance to the nearest point on a segment, with round joins.
+        dx, dy = u-x, v-y
+        pad = int(radius)+2
+        for j in range(int(min(y,v))-pad, int(max(y,v))+pad+1):
+            for i in range(int(min(x,u))-pad, int(max(x,u))+pad+1):
+                t = max(0, min(1, ((i-x)*dx + (j-y)*dy)/(dx*dx + dy*dy)))
+                distance = ((i-x-t*dx)**2 + (j-y-t*dy)**2)**0.5
+                coverage = min(16, round(16*(radius+0.5-distance)))
+                if coverage > 0:
+                    k = j*width+i
+                    pixels[k] = max(pixels[k], base+coverage)
+
+    def caption(center, top, word, scale=1.6, base=6):
+        left = center - ((len(word)-1)*10+6)*scale/2
         for i, ch in enumerate(word):
-            for j, row in enumerate(FONT[ch]):
-                for k in range(5):
-                    if row & (16 >> k):
-                        rect(center - len(word)*6 + i*12 + k*2, top + j*2, 2, 2, color)
+            for part in STROKES[ch].split("/"):
+                pts = [(left+(10*i+int(a))*scale, top+int(b)*scale)
+                       for a, b in part.split()]
+                for first, second in zip(pts, pts[1:]):
+                    stroke(*first, *second, scale*0.62, base)
+
+    def triangle(x, y, action, radius):
+        dx, dy = {"RIGHT": (1, 0), "LEFT": (-1, 0), "UP": (0, -1), "DOWN": (0, 1)}[action]
+        for along in range(-radius+2, radius+1):
+            span = (radius-along+1)//2
+            for across in range(-span, span+1):
+                pixels[(y+dy*along+dx*across)*width+x+dx*along-dy*across] = 4
 
     for t in range(97, 105):
         pixels = bytearray(width * height)
-        caption(260, 12, f"STEP {t+1}    MAP {rows['frozen', t]['active']}")
-        for center, method in [(130, "frozen"), (390, "memory")]:
+        active = rows["frozen", t]["active"]
+        assert active == rows["memory", t]["active"]
+        caption(360, 14, f"INTERACTION {t+1}   MAP {active}", 2)
+        for center, method in [(180, "frozen"), (540, "memory")]:
             r = rows[method, t]
-            caption(center, 43, method.upper())
+            caption(center, 54, NAMES[method].upper(), 1.8)
             pos = literal_eval(r["actual"])
             blocked = r["blocked"] == "True"
+            left, top = center-150, 106
+            rect(left, top, 301, 301, 3)
+            for i in range(5):
+                caption(left+30+i*60, 82, str(i))
+                caption(left-15, top+23+i*60, str(i))
             for i in range(25):
                 cell = divmod(i, 5)
-                x, y = center-80+cell[1]*40, 86+cell[0]*40
-                rect(x-18, y-18, 36, 36, 1 if cell in blocks[r["active"]] else 2)
-                if cell == (4, 4):
-                    rect(x-13, y-13, 26, 26, 4)
-                    rect(x-9, y-9, 18, 18, 0)
+                x, y = left+30+cell[1]*60, top+30+cell[0]*60
+                goal = cell == (4, 4)
+                rect(x-29, y-29, 59, 59, 5 if goal else 2 if cell in blocks[active] else 1)
+                if goal:
+                    caption(x, y-10, "G", 2.2, 22)
                 if pos == cell:
-                    for dy in range(-9, 10):
-                        dx = int((90-dy*dy)**.5)
-                        rect(x-dx, y+dy, 2*dx+1, 1, 5 if blocked else 3)
-            suffix = " BLOCKED" if blocked else " GOAL" if r["terminated"] == "True" else ""
-            caption(center, 280, r["action"] + suffix, 5 if blocked else 1)
+                    offset = 17 if goal else 0
+                    triangle(x-offset, y+offset, r["action"], 10 if goal else 14)
+                    if blocked:
+                        stroke(x-24, y-24, x-12, y-12, 2, 54)
+                        stroke(x-24, y-12, x-12, y-24, 2, 54)
+            suffix = "  BLOCKED" if blocked else "  GOAL" if r["terminated"] == "True" else ""
+            caption(center, 416, r["action"] + suffix, base=38 if blocked else 6)
         gif.extend(b"\x21\xf9\x04\x04" + struct.pack("<H", 145 if t in (100, 104) else 65)
                    + bytes(2) + b"\x2c" + bytes(4) + size + bytes(1) + gif_data(pixels))
     (OUT / "execution.gif").write_bytes(gif + b";")

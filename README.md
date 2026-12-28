@@ -6,7 +6,9 @@ How well can a learned world model adapt to changing obstacles while retaining e
 
 ![Recorded GridWorld actions 98 through 105. Frozen repeatedly tries a blocked move while context memory reaches the goal.](figures/execution.gif)
 
-**Recorded execution.** In this example, map B adds an obstacle at action 101. Orange marks a blocked attempt, blue marks a move and the green square marks the goal. The context-memory agent reaches the goal at action 105. The frozen agent stays at (0,1). The clip uses observed positions only.
+**Recorded execution · interactions 98–105.** Both agents start the clip at (0,1) after moving right. The frozen predictor stays there for seven blocked attempts. Context memory reaches the goal at interaction 105. Map B adds an obstacle at interaction 101.
+
+**Legend.** The red triangle marks the observed position after each action and points in the selected direction. An orange cross indicates a blocked attempt. Grey cells are obstacles. The green cell with a white G is the goal.
 
 Download [demo.html](demo.html) and open it in a browser. It works offline on desktop and mobile. Select an agent, step through an episode or jump to a switch. Each first-step prediction and outcome is recorded. Longer imagined paths are reconstructed with the planner, using the latest available checkpoint for neural agents. Those continuations may differ from the original plan.
 

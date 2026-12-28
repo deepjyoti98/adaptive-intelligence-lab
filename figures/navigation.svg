@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 434" width="820" height="434" font-family="Arial, sans-serif"><title>Navigation during continuous operation</title><rect width="100%" height="100%" fill="white"/><text x="24" y="34" font-size="22" text-anchor="start" font-weight="700" fill="#20374c">Navigation during continuous operation</text>
+<text x="24" y="60" font-size="15" text-anchor="start" font-weight="400" fill="#20374c">Completed episodes · equal weight per session</text>
+<path d="M208 79V373" stroke="#d4dee6"/>
+<text x="208" y="395" font-size="15" text-anchor="middle" font-weight="400" fill="#20374c">80</text>
+<path d="M328 79V373" stroke="#d4dee6"/>
+<text x="328" y="395" font-size="15" text-anchor="middle" font-weight="400" fill="#20374c">85</text>
+<path d="M448 79V373" stroke="#d4dee6"/>
+<text x="448" y="395" font-size="15" text-anchor="middle" font-weight="400" fill="#20374c">90</text>
+<path d="M568 79V373" stroke="#d4dee6"/>
+<text x="568" y="395" font-size="15" text-anchor="middle" font-weight="400" fill="#20374c">95</text>
+<path d="M688 79V373" stroke="#d4dee6"/>
+<text x="688" y="395" font-size="15" text-anchor="middle" font-weight="400" fill="#20374c">100</text>
+<text x="24" y="104" font-size="16" text-anchor="start" font-weight="400" fill="#20374c">Frozen predictor</text>
+<path d="M208 99H688" stroke="#e8eef2"/>
+<circle cx="309.288" cy="99" r="6" fill="#20374c"/>
+<text x="793" y="104" font-size="16" text-anchor="end" font-weight="700" fill="#20374c">84.22%</text>
+<text x="24" y="140" font-size="16" text-anchor="start" font-weight="400" fill="#20374c">Context memory</text>
+<path d="M208 135H688" stroke="#e8eef2"/>
+<circle cx="670.027" cy="135" r="6" fill="#20374c"/>
+<text x="793" y="140" font-size="16" text-anchor="end" font-weight="700" fill="#20374c">99.25%</text>
+<text x="24" y="176" font-size="16" text-anchor="start" font-weight="400" fill="#20374c">Uniform</text>
+<path d="M208 171H688" stroke="#e8eef2"/>
+<circle cx="659.581" cy="171" r="6" fill="#2166a5"/>
+<text x="793" y="176" font-size="16" text-anchor="end" font-weight="700" fill="#2166a5">98.82%</text>
+<text x="24" y="212" font-size="16" text-anchor="start" font-weight="400" fill="#20374c">Balanced</text>
+<path d="M208 207H688" stroke="#e8eef2"/>
+<circle cx="659.581" cy="207" r="6" fill="#2166a5"/>
+<text x="793" y="212" font-size="16" text-anchor="end" font-weight="700" fill="#2166a5">98.82%</text>
+<text x="24" y="248" font-size="16" text-anchor="start" font-weight="400" fill="#20374c">Uniform + anchor</text>
+<path d="M208 243H688" stroke="#e8eef2"/>
+<circle cx="630.854" cy="243" r="6" fill="#007768"/>
+<text x="793" y="248" font-size="16" text-anchor="end" font-weight="700" fill="#007768">97.62%</text>
+<text x="24" y="284" font-size="16" text-anchor="start" font-weight="400" fill="#20374c">Balanced + anchor</text>
+<path d="M208 279H688" stroke="#e8eef2"/>
+<circle cx="630.854" cy="279" r="6" fill="#007768"/>
+<text x="793" y="284" font-size="16" text-anchor="end" font-weight="700" fill="#007768">97.62%</text>
+<text x="24" y="320" font-size="16" text-anchor="start" font-weight="400" fill="#20374c">Static A control</text>
+<path d="M208 315H688" stroke="#e8eef2"/>
+<circle cx="654.975" cy="315" r="6" fill="#20374c"/>
+<text x="793" y="320" font-size="16" text-anchor="end" font-weight="700" fill="#20374c">98.62%</text>
+<text x="24" y="356" font-size="16" text-anchor="start" font-weight="400" fill="#20374c">Exact planner</text>
+<path d="M208 351H688" stroke="#e8eef2"/>
+<circle cx="688.000" cy="351" r="6" fill="#20374c"/>
+<text x="793" y="356" font-size="16" text-anchor="end" font-weight="700" fill="#20374c">100.00%</text>
+<text x="448" y="423" font-size="16" text-anchor="middle" font-weight="400" fill="#20374c">Mean live success (%)</text>
+</svg>

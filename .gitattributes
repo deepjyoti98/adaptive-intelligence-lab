@@ -1,0 +1,5 @@
+* text=auto eol=lf
+/artifacts/*.csv -text
+/artifacts/*.json -text
+*.zip binary
+*.gif binary

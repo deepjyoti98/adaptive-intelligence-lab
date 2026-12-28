@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 434" width="820" height="434" font-family="Arial, sans-serif"><title>Retention of pretrained dynamics</title><rect width="100%" height="100%" fill="white"/><text x="24" y="34" font-size="22" text-anchor="start" font-weight="700" fill="#20374c">Retention of pretrained dynamics</text>
+<text x="24" y="60" font-size="15" text-anchor="start" font-weight="400" fill="#20374c">Earlier validation maps · mean next-position accuracy (%)</text>
+<text x="52" y="360" font-size="15" text-anchor="end" font-weight="400" fill="#20374c">88</text>
+<path d="M65 355H591" stroke="#d4dee6"/>
+<text x="52" y="306" font-size="15" text-anchor="end" font-weight="400" fill="#20374c">90</text>
+<path d="M65 301H591" stroke="#d4dee6"/>
+<text x="52" y="252" font-size="15" text-anchor="end" font-weight="400" fill="#20374c">92</text>
+<path d="M65 247H591" stroke="#d4dee6"/>
+<text x="52" y="198" font-size="15" text-anchor="end" font-weight="400" fill="#20374c">94</text>
+<path d="M65 193H591" stroke="#d4dee6"/>
+<text x="52" y="144" font-size="15" text-anchor="end" font-weight="400" fill="#20374c">96</text>
+<path d="M65 139H591" stroke="#d4dee6"/>
+<text x="52" y="90" font-size="15" text-anchor="end" font-weight="400" fill="#20374c">98</text>
+<path d="M65 85H591" stroke="#d4dee6"/>
+<text x="70" y="380" font-size="15" text-anchor="middle" font-weight="400" fill="#20374c">0</text>
+<path d="M70 85V355" stroke="#e8eef2"/>
+<text x="199" y="380" font-size="15" text-anchor="middle" font-weight="400" fill="#20374c">100</text>
+<path d="M199 85V355" stroke="#e8eef2"/>
+<text x="328" y="380" font-size="15" text-anchor="middle" font-weight="400" fill="#20374c">200</text>
+<path d="M328 85V355" stroke="#e8eef2"/>
+<text x="457" y="380" font-size="15" text-anchor="middle" font-weight="400" fill="#20374c">300</text>
+<path d="M457 85V355" stroke="#e8eef2"/>
+<text x="586" y="380" font-size="15" text-anchor="middle" font-weight="400" fill="#20374c">400</text>
+<path d="M586 85V355" stroke="#e8eef2"/>
+<polyline points="70,136.096 199,232.844 328,268.367 457,282.407 586,294.920" fill="none" stroke="#2166a5" stroke-width="2.7" />
+<circle cx="70" cy="136.096" r="3" fill="#2166a5"/>
+<circle cx="199" cy="232.844" r="3" fill="#2166a5"/>
+<circle cx="328" cy="268.367" r="3" fill="#2166a5"/>
+<circle cx="457" cy="282.407" r="3" fill="#2166a5"/>
+<circle cx="586" cy="294.920" r="3" fill="#2166a5"/>
+<path d="M591 294.920L616 293" stroke="#2166a5" fill="none" />
+<text x="623" y="298" font-size="16" text-anchor="start" font-weight="400" fill="#2166a5">Uniform</text>
+<polyline points="70,136.096 199,169.681 328,175.347 457,172.096 586,172.441" fill="none" stroke="#007768" stroke-width="2.7" />
+<circle cx="70" cy="136.096" r="3" fill="#007768"/>
+<circle cx="199" cy="169.681" r="3" fill="#007768"/>
+<circle cx="328" cy="175.347" r="3" fill="#007768"/>
+<circle cx="457" cy="172.096" r="3" fill="#007768"/>
+<circle cx="586" cy="172.441" r="3" fill="#007768"/>
+<path d="M591 172.441L616 151" stroke="#007768" fill="none" />
+<text x="623" y="156" font-size="16" text-anchor="start" font-weight="400" fill="#007768">Uniform + anchor</text>
+<polyline points="70,136.096 199,232.844 328,253.744 457,270.066 586,282.181" fill="none" stroke="#20374c" stroke-width="2.7" stroke-dasharray="2 4"/>
+<circle cx="70" cy="136.096" r="3" fill="#20374c"/>
+<circle cx="199" cy="232.844" r="3" fill="#20374c"/>
+<circle cx="328" cy="253.744" r="3" fill="#20374c"/>
+<circle cx="457" cy="270.066" r="3" fill="#20374c"/>
+<circle cx="586" cy="282.181" r="3" fill="#20374c"/>
+<path d="M591 282.181L616 260" stroke="#20374c" fill="none" stroke-dasharray="2 4"/>
+<text x="623" y="265" font-size="16" text-anchor="start" font-weight="400" fill="#20374c">Static A control</text>
+<polyline points="70,136.096 199,232.844 328,275.268 457,286.719 586,301.594" fill="none" stroke="#2166a5" stroke-width="2.7" stroke-dasharray="7 5"/>
+<rect x="65" y="131.096" width="10" height="10" fill="none" stroke="#2166a5" stroke-width="2"/>
+<rect x="194" y="227.844" width="10" height="10" fill="none" stroke="#2166a5" stroke-width="2"/>
+<rect x="323" y="270.268" width="10" height="10" fill="none" stroke="#2166a5" stroke-width="2"/>
+<rect x="452" y="281.719" width="10" height="10" fill="none" stroke="#2166a5" stroke-width="2"/>
+<rect x="581" y="296.594" width="10" height="10" fill="none" stroke="#2166a5" stroke-width="2"/>
+<path d="M591 301.594L616 326" stroke="#2166a5" fill="none" stroke-dasharray="7 5"/>
+<text x="623" y="331" font-size="16" text-anchor="start" font-weight="400" fill="#2166a5">Balanced</text>
+<polyline points="70,136.096 199,169.681 328,176.568 457,173.105 586,171.326" fill="none" stroke="#007768" stroke-width="2.7" stroke-dasharray="7 5"/>
+<rect x="65" y="131.096" width="10" height="10" fill="none" stroke="#007768" stroke-width="2"/>
+<rect x="194" y="164.681" width="10" height="10" fill="none" stroke="#007768" stroke-width="2"/>
+<rect x="323" y="171.568" width="10" height="10" fill="none" stroke="#007768" stroke-width="2"/>
+<rect x="452" y="168.105" width="10" height="10" fill="none" stroke="#007768" stroke-width="2"/>
+<rect x="581" y="166.326" width="10" height="10" fill="none" stroke="#007768" stroke-width="2"/>
+<path d="M591 171.326L616 118" stroke="#007768" fill="none" stroke-dasharray="7 5"/>
+<text x="623" y="123" font-size="16" text-anchor="start" font-weight="400" fill="#007768">Balanced + anchor</text>
+<text x="328" y="416" font-size="16" text-anchor="middle" font-weight="400" fill="#20374c">Completed interactions</text>
+</svg>

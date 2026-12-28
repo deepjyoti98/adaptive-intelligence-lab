@@ -1,0 +1,24 @@
+# Virtual environments
+.venv/
+venv/
+
+# Python bytecode and test caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Generated experiments and distributions
+/checkpoints/
+/results/
+/build/
+/dist/
+*.egg-info/
+
+# Environment variables and credentials
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+credentials.json
